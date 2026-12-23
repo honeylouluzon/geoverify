@@ -62,6 +62,32 @@ geoverify/
 
 This repository is the documentation and architecture baseline. Implementation choices, API contracts, data schemas, threat model, cryptographic profile, and test strategy remain to be defined and reviewed.
 
-## License
+## Contributing
 
-No license has been assigned yet. All rights are reserved unless and until a license is added.
+Contributions are welcome! GeoVerify is an open project, and we appreciate
+ideas, feedback, bug reports, documentation improvements, and code contributions.
+
+Before contributing:
+
+1. Check existing issues and discussions to avoid duplicate work.
+2. Open an issue to discuss major changes before implementation.
+3. Keep contributions consistent with the project's architecture,
+   security principles, and development guidelines.
+4. Provide clear descriptions and testing details when submitting changes.
+5. Submit changes through a Pull Request.
+
+For security-related vulnerabilities, please avoid publishing sensitive
+details in public issues. Use the project's designated private reporting
+channel once available.
+
+By contributing, you agree that your contributions will be distributed
+under the project's applicable license.
+
+We appreciate every contribution!
+
+## MIT License
+
+Copyright (c) 2026 GeoVerify Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files...
