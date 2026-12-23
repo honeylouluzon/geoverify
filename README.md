@@ -32,7 +32,7 @@ See [System Flow](docs/architecture/system-flow.md) for the documented process.
 
 ### Encryption flow
 
-![GeoVerify encryption flow](docs/diagrams/encryption-flow.png)
+![GeoVerify encryption flow](docs/diagrams/encryption-flow.svg)
 
 See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived steps and notation.
 
