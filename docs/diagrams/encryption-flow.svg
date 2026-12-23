@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+<title id="title">GeoVerify encryption flow</title>
+<desc id="desc">Three process rows describing encryption material preparation, encrypted submission with five-minute relay retention, and periodic retrieval and local decryption.</desc>
+<defs><style>
+.h{font:700 25px Arial;fill:#0f172a}.th{font:700 18px Arial;fill:#0f172a}.t{font:16px Arial;fill:#1e293b}.s{font:14px Arial;fill:#334155}
+.cell{fill:#fff;stroke:#64748b;stroke-width:2}.head{fill:#e2e8f0;stroke:#64748b;stroke-width:2}
+</style></defs>
+<rect width="1200" height="820" fill="#fff"/>
+<text x="600" y="48" text-anchor="middle" class="h">Encryption Flow</text>
+<rect x="30" y="80" width="1140" height="56" class="head"/>
+<text x="95" y="115" text-anchor="middle" class="th">PROCESS</text>
+<text x="320" y="115" text-anchor="middle" class="th">DEVICE 1</text>
+<text x="690" y="115" text-anchor="middle" class="th">DEVICE 2</text>
+<text x="1030" y="115" text-anchor="middle" class="th">SHARED STORAGE</text>
+<rect x="30" y="136" width="130" height="225" class="cell"/><text x="95" y="255" text-anchor="middle" class="h">1</text>
+<rect x="160" y="136" width="370" height="225" class="cell"/>
+<text x="185" y="174" class="th">Generate random Encryption Code</text>
+<text x="185" y="207" class="t">Store/process with Device 1 Unique</text><text x="185" y="231" class="t">Information to produce stored key:</text>
+<text x="185" y="275" class="th">Stored Encryption Key =</text><text x="185" y="303" class="t">shared Encryption Code * Device 1</text><text x="185" y="327" class="t">Unique Information</text>
+<rect x="530" y="136" width="370" height="225" class="cell"/>
+<text x="555" y="174" class="th">Encode/process code generated</text>
+<text x="555" y="207" class="t">by the other device and store with</text><text x="555" y="231" class="t">Device 2 Unique Information:</text>
+<text x="555" y="275" class="th">Stored Encryption Key =</text><text x="555" y="303" class="t">stored Encryption Code * Device 2</text><text x="555" y="327" class="t">Unique Information</text>
+<rect x="900" y="136" width="270" height="225" class="cell"/><text x="1035" y="250" text-anchor="middle" class="s">No shared-storage step</text>
+<rect x="30" y="361" width="130" height="210" class="cell"/><text x="95" y="470" text-anchor="middle" class="h">2</text>
+<rect x="160" y="361" width="370" height="210" class="cell"/>
+<text x="185" y="405" class="th">At Device 1</text>
+<text x="185" y="443" class="t">1. Draft information</text><text x="185" y="472" class="t">2. Encrypt using stored Encryption</text><text x="205" y="496" class="t">Key / Device 1 Unique Information</text><text x="185" y="532" class="t">3. Send encrypted information</text>
+<rect x="530" y="361" width="370" height="210" class="cell"/><text x="715" y="470" text-anchor="middle" class="s">Wait for paired-device retrieval</text>
+<rect x="900" y="361" width="270" height="210" class="cell"/>
+<text x="925" y="405" class="th">Shared Storage</text><text x="925" y="443" class="t">Store encrypted information</text><text x="925" y="472" class="t">for 5 minutes, then</text><text x="925" y="501" class="t">automatically erase it.</text>
+<rect x="30" y="571" width="130" height="210" class="cell"/><text x="95" y="680" text-anchor="middle" class="h">3</text>
+<rect x="160" y="571" width="370" height="210" class="cell"/><text x="345" y="680" text-anchor="middle" class="s">Submission already sent</text>
+<rect x="530" y="571" width="370" height="210" class="cell"/>
+<text x="555" y="615" class="th">At Device 2</text><text x="555" y="653" class="t">1. Refresh at time intervals</text><text x="555" y="682" class="t">2. Capture data from registered</text><text x="575" y="706" class="t">paired devices</text><text x="555" y="735" class="t">3. Decrypt with stored key / Device 2</text><text x="575" y="759" class="t">Unique Information; store locally</text>
+<rect x="900" y="571" width="270" height="210" class="cell"/><text x="1035" y="680" text-anchor="middle" class="s">Ciphertext expires after 5 minutes</text>
+<text x="600" y="808" text-anchor="middle" class="s">* = process generated code with device unique information • / = reverse processing to recover generated code</text>
+</svg>
