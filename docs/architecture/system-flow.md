@@ -2,21 +2,21 @@
 
 This page documents the product workflow across the HR Application, Employee Application, and Shared Server.
 
-## 1. Local employee registration
-1. The employee enters the required person information in the Employee Application.
-2. The employee registers biometric information locally on that device.
+## 1. Employee/Sender registration
+1. The HR/receiver enters the required sender personal information in the Application at receiver/HR device.
+2. The employee registers its biometric information locally on the receiver/HR device.
 3. Biometric material is protected and retained locally; raw samples are not part of the server relay payload.
 
-## 2. HR device pairing
-1. HR generates a pairing code associated with the HR device.
-2. The HR Application displays pairing status.
-3. The employee enters the pairing code in the Employee Application.
-4. The Employee Application submits the pairing request.
+## 2. HR/receiver device pairing
+1. HR/receiver generates a pairing code associated with the HR/receiver device.
+2. The Application at HR/receiver device displays the pending pairing status.
+3. The employee/sender enters the pairing code in the Application at the employee/sender device.
+4. The Application in the employee/sender device submits the pairing confirmation.
 5. The pairing record is updated with the employee device's unique information and marked as paired.
-6. HR can cancel/remove an incorrect recipient or expired pairing attempt, or manage the resulting paired-device details.
-7. The employee can view and manage the paired-device details.
+6. HR/receiver can cancel/remove an incorrect recipient or expired pairing attempt, or manage the resulting paired-device details.
+7. The employee/sender can also view and manage the paired-device details.
 
-**Important:** Pairing establishes a device relationship. It is not employee authentication.
+**Important:** Pairing establishes a device relationship. It is not employee/sender authentication.
 
 ## 3. Encryption setup
 1. The paired devices prepare encryption material according to the encryption flow.
@@ -25,41 +25,55 @@ This page documents the product workflow across the HR Application, Employee App
 
 See [Encryption Flow](../security/encryption-flow.md).
 
-## 4. Employee location submission
-1. The employee selects the intended paired HR device.
-2. The employee selects **Send My Location**.
-3. The Employee Application requests local biometric verification.
-4. After the required local verification, the app captures the attendance/location information.
-5. The app prepares and encrypts the submission using the locally stored encryption material.
-6. The app sends the ciphertext to Shared Server storage and records the local submission.
+## 4. Employee/Sender location submission
+1. The employee/sender selects **Send My Location**.
+2. The employee/sender selects the intended paired HR/receiver device. Multiple recipients through checkbox or group recipient is allowed in one transaction.
+4. The Application in employee/sender device requests local biometric verification.
+5. After the required local biometric verification, the app captures the attendance/location information and other informations define in your template.
+6. The app prepares and encrypts the submission using the locally stored encryption material.
+7. The app sends the ciphertext to Shared Server storage and records the local submission.
 
 ## 5. Shared Server relay
 1. Shared Server receives and stores the encrypted submission.
-2. The encrypted submission is retained for five minutes.
+2. The encrypted submission is retained for five minutes or as what define in the configuration.
 3. Shared Server automatically erases the submission when the retention period expires.
-4. Shared Server does not decrypt the payload.
+4. Shared Server does not decrypt the payload and no record in any encryption/decryption materials.
 
-## 6. HR receipt and verification
-1. The HR Application refreshes at an interval.
-2. It checks for submissions addressed to the HR device from registered paired devices.
+## 6. HR/Receiver receipt and verification
+1. The Application in the HR/receiver device refreshes at an interval. Refresh means automatically scan new record in the shared server/storage securely.
+2. It checks for submissions addressed to the HR/receiver device from registered paired devices.
 3. It retrieves the encrypted submission during the relay retention window.
 4. It decrypts locally using the paired-device encryption material.
-5. It verifies the relevant biometric and device information against locally registered information.
-6. It stores the received plaintext record in HR local storage.
-7. It records the HR-device receipt timestamp.
+5. It stores the received plaintext record in HR local storage.
+6. It has a feature to verify the relevant biometric and device information against locally registered information.
+8. It records the HR/receiver device receipt timestamp.
 
-If the HR device does not retrieve the encrypted submission before the five-minute retention period ends, the employee must submit again.
+If the HR/receiver device does not retrieve the encrypted submission before the five-minute retention period ends, the employee must submit again.
 
 ## 7. Timestamp fields
 
 Keep these timestamps distinct:
 - Capture time
-- Employee submission/sent time
+- Employee/sender submission/sent time
 - Shared Server storage time
-- HR device receipt time
+- HR/receiver device receipt time
+- Backup time (recognize multiple instances)
+- Restore time (recognize multiple instances)
+- Export time
 
 ## 8. Record management
-
-Employee-side functions include viewing, filtering, printing, exporting, partial backup (by device, pairing, or date), full backup, and restore (append or overwrite).
-
-HR-side functions include viewing and filtering received records, local verification, and printing.
+Application users have this capabilities:   
+* View submitted attendance records.
+* Filter records by employee, device, sender, or recipient.
+* Verify biometric and device information.
+* Review attendance timestamps.
+* Print attendance records.
+* Export attendance records is not readable for restoration. It is formatted for human readability could be downloaded or send and attach to an email draft as image.
+* Perform partial backups by device, pairing, or date.
+* Perform full backups.
+* Restore backups using append or overwrite operations.
+* Backup and Restore Process, capture the backup and restore time and attach to each record each transaction.
+* In Backup Process, it includes asking whether it restore in same device or in paired devices to know what encryption key to use.
+* Backup is always encrypted.
+* Date/Time used always include time zone.
+* Record is design to be always persistent locally even under or after software updates.
