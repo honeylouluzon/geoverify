@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="GeoVerify — offline-first location verification and attendance prototype.">
+  <title>GeoVerify · Prototype</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#102a43;background:#f3f7fa;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}header{background:#102a43;color:#fff;padding:22px max(22px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:800;font-size:1.25rem;letter-spacing:.02em}.tag{font-size:.75rem;border:1px solid #8db4c8;border-radius:99px;padding:5px 10px;color:#d9edf7}
+    main{max-width:1080px;margin:0 auto;padding:30px 20px 60px}.notice{background:#fff7e6;border:1px solid #f0d49a;color:#684b13;border-radius:12px;padding:14px 16px;font-size:.92rem;line-height:1.5}
+    .intro{padding:42px 0 26px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:#26728b;font-weight:700;font-size:.76rem}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:12px 0;color:#102a43}p{line-height:1.65;color:#526777}.intro p{max-width:650px;font-size:1.08rem}
+    .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}.card{background:white;border:1px solid #dce6ed;border-radius:16px;padding:24px;box-shadow:0 8px 26px #102a4309}.card h2{margin:0 0 8px;font-size:1.2rem}.card p{margin:0 0 20px}
+    button{border:0;border-radius:10px;padding:12px 17px;background:#087e8b;color:white;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#066875}button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+    .secondary{background:#e8f1f5;color:#16445a}.secondary:hover{background:#d9e8ef;color:#102a43}.panel{margin-top:22px;display:none}.panel.active{display:block}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.sample{border-radius:10px;background:#f0f7fa;padding:14px;margin:14px 0;color:#29495d}.status{display:inline-block;border-radius:99px;background:#fff0d6;color:#805500;padding:4px 9px;font-size:.78rem;font-weight:700}
+    footer{border-top:1px solid #dce6ed;padding:20px;text-align:center;color:#6b7e8d;font-size:.85rem}
+  </style>
+</head>
+<body>
+<header><div class="brand">GeoVerify</div><span class="tag">EARLY PROTOTYPE</span></header>
+<main>
+  <div class="notice"><strong>Prototype notice:</strong> This site is a workflow demonstration only. It does not authenticate users, verify biometrics, identify trusted devices, access live GPS, encrypt submissions, or prove attendance. Use sample information only.</div>
+  <section class="intro">
+    <div class="eyebrow">Location-aware attendance concept</div>
+    <h1>Attendance, with context.</h1>
+    <p>GeoVerify explores a secure, offline-first way for employees to submit attendance information to an authorized receiver device through an established pairing.</p>
+  </section>
+  <section aria-labelledby="choose-role">
+    <h2 id="choose-role">Choose a demo experience</h2>
+    <p>Select a role to preview the planned workflows.</p>
+    <div class="roles">
+      <article class="card"><h2>Receiver</h2><p>For HR or an authorized receiving operator. Preview employee registration, pairing management, incoming submissions, review, and records.</p><button type="button" data-role="receiver">Open Receiver demo</button></article>
+      <article class="card"><h2>Employee</h2><p>For an employee submitting attendance to a paired receiver. Preview receiver selection, sample submission, and submission history.</p><button type="button" data-role="employee">Open Employee demo</button></article>
+    </div>
+  </section>
+  <section id="receiver" class="card panel" aria-live="polite">
+    <div class="panel-head"><h2>Receiver dashboard</h2><button class="secondary" type="button" data-back>Back</button></div>
+    <p>Demo overview · sample records only</p>
+    <div class="sample"><strong>Incoming submissions</strong><br>2 sample records · <span class="status">1 pending review</span></div>
+    <div class="sample"><strong>Pairing management</strong><br>Sample employee device · Pairing status: Demo paired</div>
+    <div class="sample"><strong>Attendance records</strong><br>Review queue and local record management are planned workflow areas.</div>
+  </section>
+  <section id="employee" class="card panel" aria-live="polite">
+    <div class="panel-head"><h2>Employee dashboard</h2><button class="secondary" type="button" data-back>Back</button></div>
+    <p>Demo submission · no live location is collected</p>
+    <div class="sample"><strong>Paired receiver</strong><br>Sample HR Receiver · <span class="status">Demo paired</span></div>
+    <div class="sample"><strong>Sample attendance</strong><br>Location: Demo location only · Capture time: Sample timestamp</div>
+    <button type="button" id="submit-demo">Preview sample submission</button>
+    <p id="submit-result" role="status"></p>
+  </section>
+</main>
+<footer>GeoVerify · Prototype only · No real attendance or location data is collected.</footer>
+<script>
+  const panels = document.querySelectorAll('.panel');
+  document.querySelectorAll('[data-role]').forEach(button => button.addEventListener('click', () => {
+    panels.forEach(panel => panel.classList.remove('active'));
+    document.getElementById(button.dataset.role).classList.add('active');
+    document.getElementById(button.dataset.role).scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => panels.forEach(panel => panel.classList.remove('active'))));
+  document.getElementById('submit-demo').addEventListener('click', () => {
+    document.getElementById('submit-result').textContent = 'Demo only: a sample submission preview was created locally. Nothing was sent or saved.';
+  });
+</script>
+</body>
+</html>
