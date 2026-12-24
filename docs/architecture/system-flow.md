@@ -1,23 +1,21 @@
 # GeoVerify System Flow
 
-This page documents the product workflow across the HR Application, Employee Application, and Shared Server.
+This page documents the product workflow across the Receiver Device, Sender Device, and Shared Storage/DB.
 
 ## 1. Employee/Sender registration
 1. The HR/receiver enters the required sender personal information in the Application at receiver/HR device.
-2. The employee registers its biometric information locally on the receiver/HR device.
+2. The employee/sender registers its biometric information locally on the receiver/HR device.
 3. Biometric material is protected and retained locally; raw samples are not part of the server relay payload.
 
 ## 2. HR/receiver device pairing
-1. HR/receiver generates a pairing code associated with the HR/receiver device.
-2. The Application at HR/receiver device displays the pending pairing status.
-3. The employee/sender enters the pairing code in the Application at the employee/sender device.
+1. HR/receiver generates a pairing QR code associated with the HR/receiver device. This QR code already contain the encryption code to be process as encryption key that will be immediately used to encrypt the pairing details in shared storage/server. Therefore, it is strictly advice that the pairing should be perform face to face or device to device only and not being copied and transmitted through other devices.
+2. The Application at HR/receiver device displays the QR Code in pending pairing status.
+3. The employee/sender capture the pairing code in the Application at the employee/sender device.
 4. The Application in the employee/sender device submits the pairing confirmation.
-5. The pairing record is updated with the employee device's unique information and marked as paired.
+5. The pairing record is updated with the employee device's encrypted unique information and marked as paired.
 6. HR/receiver can cancel/remove an incorrect recipient or expired pairing attempt, or manage the resulting paired-device details.
-7. The employee/sender can also view and manage the paired-device details.
-
-**Important:** Pairing establishes a device relationship. It is not employee/sender authentication.
-
+7. The employee/sender can also view and manage the paired-device details.  
+  
 ## 3. Encryption setup
 1. The paired devices prepare encryption material according to the encryption flow.
 2. The corresponding key material is stored locally on each paired device.
