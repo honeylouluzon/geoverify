@@ -8,11 +8,11 @@ This page documents the product workflow across the Receiver Device, Sender Devi
 3. Biometric material is protected and retained locally; raw samples are not part of the server relay payload.
 
 ## 2. HR/receiver device pairing
-1. HR/receiver generates a pairing QR code associated with the HR/receiver device. This QR code already contain the encryption code to be process as encryption key that will be immediately used to encrypt the pairing details in shared storage/server. Therefore, it is strictly advice that the pairing should be perform face to face or device to device only and not being copied and transmitted through other devices.
+1. HR/receiver generates a pairing QR code associated with the HR/receiver device. This QR code already contain the encryption code to be process as encryption key that will be immediately used to encrypt the pairing details in shared storage/server. Therefore, it is strictly adviced that the pairing should be perform face to face or device to device only and not being copied and transmitted through other devices.
 2. The Application at HR/receiver device displays the QR Code in pending pairing status.
 3. The employee/sender capture the pairing code in the Application at the employee/sender device.
 4. The Application in the employee/sender device submits the pairing confirmation.
-5. The pairing record is updated with the employee device's encrypted unique information and marked as paired.
+5. The pairing record is updated with the employee device's encrypted unique information and marked as paired. The record in shared DB/storage will automatically deleted once both device capture the information.  
 6. HR/receiver can cancel/remove an incorrect recipient or expired pairing attempt, or manage the resulting paired-device details.
 7. The employee/sender can also view and manage the paired-device details.  
   
@@ -57,7 +57,7 @@ Keep these timestamps distinct:
 - HR/receiver device receipt time
 - Backup time (recognize multiple instances)
 - Restore time (recognize multiple instances)
-- Export time
+- Export time just appear in the human readable printout of the record.
 
 ## 8. Record management
 Application users have this capabilities:   
@@ -75,3 +75,4 @@ Application users have this capabilities:
 * Backup is always encrypted.
 * Date/Time used always include time zone.
 * Record is design to be always persistent locally even under or after software updates.
+* Logs in the shared DB/Storage will be automatically deleted within the configured duration, while pairing information will also be automatically deleted whenever both device capture the changes information.
