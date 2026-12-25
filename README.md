@@ -42,15 +42,15 @@ See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived s
 
 <div align="center">
 
-  <a href="docs/diagrams/%28GeoVerify%29Initial%20UI%20Idea.pdf">
+  <a href="docs/diagrams/docs/diagrams/GeoVerify-ui-structure-idea.pdf">
     <img
-      src="docs/diagrams/images/initial-ui-idea.png"
+      src="docs/diagrams/images/docs/diagrams/GeoVerify-ui-structure-idea.pdf.png"
       width="750"
       alt="GeoVerify Initial UI Idea Preview">
   </a>
 
   <p>
-    <a href="docs/diagrams/%28GeoVerify%29Initial%20UI%20Idea.pdf">
+    <a href="docs/diagrams/docs/diagrams/GeoVerify-ui-structure-idea.pdf">
       Open or Download Full PDF
     </a>
   </p>
