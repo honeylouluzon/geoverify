@@ -41,16 +41,15 @@ See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived s
 ### UI Base Structure Idea
 
 <div align="center">
-
-  <a href="docs/diagrams/docs/diagrams/GeoVerify-ui-structure-idea.pdf">
+  <a href="docs/diagrams/GeoVerify-ui-structure-idea.pdf">
     <img
-      src="docs/diagrams/images/docs/diagrams/GeoVerify-ui-structure-idea.pdf.png"
+      src="docs/diagrams/GeoVerify-ui-structure-idea.pdf"
       width="750"
       alt="GeoVerify Initial UI Idea Preview">
   </a>
 
   <p>
-    <a href="docs/diagrams/docs/diagrams/GeoVerify-ui-structure-idea.pdf">
+    <a href="docs/diagrams/GeoVerify-ui-structure-idea.pdf">
       Open or Download Full PDF
     </a>
   </p>
