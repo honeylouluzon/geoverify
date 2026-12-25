@@ -52,7 +52,7 @@ See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived s
     border-radius: 8px;
   ">
     <iframe
-      src="./docs/diagrams/(GeoVerify)Initial UI Idea.pdf"
+      src="/docs/diagrams/(GeoVerify)Initial UI Idea.pdf"
       width="100%"
       height="100%"
       style="border: none;"
