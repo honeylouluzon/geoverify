@@ -39,29 +39,21 @@ See [System Flow](docs/architecture/system-flow.md) for the documented process.
 See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived steps and notation.
 
 ### UI Base Structure Idea
+
 <div align="center">
 
   <h3>Sketch Preview</h3>
 
-  <div style="
-    width: 100%;
-    max-width: 750px;
-    height: 500px;
-    overflow: auto;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-  ">
-    <iframe
-      src="/docs/diagrams/(GeoVerify)Initial UI Idea.pdf"
-      width="100%"
-      height="100%"
-      style="border: none;"
-      title="PDF Preview">
-    </iframe>
-  </div>
+  <iframe
+    src="/honeylouluzon/pdfjs/web/viewer.html?file=%2Fhoneylouluzon%2Fdocs%2Fdiagrams%2F%28GeoVerify%29Initial%20UI%20Idea.pdf"
+    width="750"
+    height="500"
+    style="max-width:100%; border:1px solid #ccc; border-radius:8px;"
+    title="GeoVerify UI Sketch Preview">
+  </iframe>
 
   <p>
-    <a href="./docs/diagrams/(GeoVerify)Initial UI Idea.pdf" target="_blank">
+    <a href="./docs/diagrams/%28GeoVerify%29Initial%20UI%20Idea.pdf" target="_blank">
       Open or Download Full PDF
     </a>
   </p>
