@@ -8,61 +8,131 @@
   <title>GeoVerify · Prototype</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#102a43;background:#f3f7fa;font-synthesis:none}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh}header{background:#102a43;color:#fff;padding:22px max(22px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-weight:800;font-size:1.25rem;letter-spacing:.02em}.tag{font-size:.75rem;border:1px solid #8db4c8;border-radius:99px;padding:5px 10px;color:#d9edf7}
-    main{max-width:1080px;margin:0 auto;padding:30px 20px 60px}.notice{background:#fff7e6;border:1px solid #f0d49a;color:#684b13;border-radius:12px;padding:14px 16px;font-size:.92rem;line-height:1.5}
-    .intro{padding:42px 0 26px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:#26728b;font-weight:700;font-size:.76rem}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:12px 0;color:#102a43}p{line-height:1.65;color:#526777}.intro p{max-width:650px;font-size:1.08rem}
-    .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}.card{background:white;border:1px solid #dce6ed;border-radius:16px;padding:24px;box-shadow:0 8px 26px #102a4309}.card h2{margin:0 0 8px;font-size:1.2rem}.card p{margin:0 0 20px}
-    button{border:0;border-radius:10px;padding:12px 17px;background:#087e8b;color:white;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#066875}button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
-    .secondary{background:#e8f1f5;color:#16445a}.secondary:hover{background:#d9e8ef;color:#102a43}.panel{margin-top:22px;display:none}.panel.active{display:block}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.sample{border-radius:10px;background:#f0f7fa;padding:14px;margin:14px 0;color:#29495d}.status{display:inline-block;border-radius:99px;background:#fff0d6;color:#805500;padding:4px 9px;font-size:.78rem;font-weight:700}
-    footer{border-top:1px solid #dce6ed;padding:20px;text-align:center;color:#6b7e8d;font-size:.85rem}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding-bottom:78px}header{background:#102a43;color:#fff;padding:17px max(18px,calc((100vw - 900px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5}
+    .brand{font-weight:800;font-size:1.2rem;letter-spacing:.02em}.tag{font-size:.7rem;border:1px solid #8db4c8;border-radius:99px;padding:5px 9px;color:#d9edf7}
+    main{max-width:900px;margin:0 auto;padding:22px 18px 44px}.notice{background:#fff7e6;border:1px solid #f0d49a;color:#684b13;border-radius:12px;padding:12px 14px;font-size:.86rem;line-height:1.5}
+    .intro{padding:28px 0 18px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:#26728b;font-weight:700;font-size:.72rem}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:9px 0;color:#102a43}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:0 0 6px}p{line-height:1.6;color:#526777;margin:6px 0 14px}
+    .view{display:none}.view.active{display:block}.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+    .tile,.card{background:white;border:1px solid #dce6ed;border-radius:16px;padding:20px;box-shadow:0 8px 26px #102a4309}.tile{min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}.tile .symbol{font-size:1.65rem}.tile button{width:100%}
+    button{border:0;border-radius:10px;padding:11px 15px;background:#087e8b;color:white;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#066875}button:focus-visible,a:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+    .secondary{background:#e8f1f5;color:#16445a}.secondary:hover{background:#d9e8ef;color:#102a43}.text-button{background:transparent;color:#d9edf7;padding:8px}.text-button:hover{background:#23445c}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.back{margin-bottom:16px}.stack{display:grid;gap:12px}.item{background:#fff;border:1px solid #dce6ed;border-radius:12px;padding:16px}.item p{margin:4px 0 0}.status{display:inline-block;border-radius:99px;background:#fff0d6;color:#805500;padding:4px 9px;font-size:.76rem;font-weight:700}
+    .field{display:grid;gap:6px;margin:12px 0}.field label{font-size:.88rem;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd9e2;border-radius:9px;font:inherit;background:white;color:#102a43}
+    .hint{font-size:.84rem;color:#647987}.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;background:#fff;color:#102a43;border:1px solid #dce6ed;padding:18px;border-radius:12px}.setting:hover{background:#f4f9fb;color:#102a43}.setting span{font-size:1.2rem}
+    .qr-placeholder{width:150px;height:150px;margin:14px auto;background:repeating-conic-gradient(#102a43 0 25%,#fff 0 50%) 0/18px 18px;border:10px solid white;outline:1px solid #dce6ed;border-radius:8px;display:grid;place-items:center}.qr-placeholder b{background:white;padding:8px;font-size:.72rem}
+    .action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}footer{border-top:1px solid #dce6ed;padding:18px;text-align:center;color:#6b7e8d;font-size:.82rem}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dce6ed;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:6}nav button{flex:1;max-width:290px;background:transparent;color:#526777;padding:9px 5px;font-size:.8rem}nav button[aria-current="page"]{background:#e8f1f5;color:#087e8b}
+    @media(max-width:560px){main{padding:16px 14px 30px}.home-grid{grid-template-columns:1fr;gap:10px}.tile{min-height:0;flex-direction:row;align-items:center}.tile button{width:auto;min-width:112px}.intro{padding-top:22px}.tile .symbol{font-size:1.45rem}}
   </style>
 </head>
 <body>
 <header><div class="brand">GeoVerify</div><span class="tag">EARLY PROTOTYPE</span></header>
 <main>
-  <div class="notice"><strong>Prototype notice:</strong> This site is a workflow demonstration only. It does not authenticate users, verify biometrics, identify trusted devices, access live GPS, encrypt submissions, or prove attendance. Use sample information only.</div>
+  <div class="notice"><strong>Prototype notice:</strong> Workflow demonstration only. This version does not authenticate users, verify biometrics, identify trusted devices, access live GPS, encrypt submissions, or prove attendance. Use sample information only.</div>
   <section class="intro">
-    <div class="eyebrow">Location-aware attendance concept</div>
-    <h1>Attendance, with context.</h1>
-    <p>GeoVerify explores a secure, offline-first way for employees to submit attendance information to an authorized receiver device through an established pairing.</p>
+    <div class="eyebrow">Location-aware attendance</div>
+    <h1 id="page-title">Welcome to GeoVerify</h1>
+    <p id="page-subtitle">Choose what you want to do. The same interface supports sending and receiving workflows depending on the task.</p>
   </section>
-  <section aria-labelledby="choose-role">
-    <h2 id="choose-role">Choose a demo experience</h2>
-    <p>Select a role to preview the planned workflows.</p>
-    <div class="roles">
-      <article class="card"><h2>Receiver</h2><p>For HR or an authorized receiving operator. Preview employee registration, pairing management, incoming submissions, review, and records.</p><button type="button" data-role="receiver">Open Receiver demo</button></article>
-      <article class="card"><h2>Employee</h2><p>For an employee submitting attendance to a paired receiver. Preview receiver selection, sample submission, and submission history.</p><button type="button" data-role="employee">Open Employee demo</button></article>
+
+  <section id="home" class="view active" aria-label="Main menu">
+    <div class="home-grid">
+      <article class="tile"><div><div class="symbol" aria-hidden="true">📍</div><h2>Send My Location</h2><p>Prepare an attendance submission for a paired receiver.</p></div><button type="button" data-open="send">Open</button></article>
+      <article class="tile"><div><div class="symbol" aria-hidden="true">🗂️</div><h2>Records</h2><p>Review received and sent attendance records.</p></div><button type="button" data-open="records">Open</button></article>
+      <article class="tile"><div><div class="symbol" aria-hidden="true">⚙️</div><h2>Settings</h2><p>Manage device pairing, backup, and restore.</p></div><button type="button" data-open="settings">Open</button></article>
     </div>
   </section>
-  <section id="receiver" class="card panel" aria-live="polite">
-    <div class="panel-head"><h2>Receiver dashboard</h2><button class="secondary" type="button" data-back>Back</button></div>
-    <p>Demo overview · sample records only</p>
-    <div class="sample"><strong>Incoming submissions</strong><br>2 sample records · <span class="status">1 pending review</span></div>
-    <div class="sample"><strong>Pairing management</strong><br>Sample employee device · Pairing status: Demo paired</div>
-    <div class="sample"><strong>Attendance records</strong><br>Review queue and local record management are planned workflow areas.</div>
+
+  <section id="send" class="view" aria-label="Send my location">
+    <div class="topline"><h2>Send My Location</h2><button class="secondary" type="button" data-home>Back to main</button></div>
+    <div class="card">
+      <h3>Prepare attendance submission</h3>
+      <p>This is a sample workflow. No GPS or biometric data is accessed.</p>
+      <div class="field"><label for="receiver">Paired receiver</label><select id="receiver"><option>Sample HR Receiver · Demo paired</option><option>No other demo receiver available</option></select></div>
+      <div class="field"><label for="attendance-type">Attendance type</label><select id="attendance-type"><option>Time in</option><option>Time out</option></select></div>
+      <div class="item"><strong>Location</strong><p>Demo location only · Live location access is disabled.</p></div>
+      <div class="item"><strong>Verification</strong><p>Biometric verification is not performed in this prototype.</p></div>
+      <div class="action-row"><button type="button" id="preview-submit">Preview submission</button></div>
+      <p id="send-result" class="hint" role="status" aria-live="polite"></p>
+    </div>
   </section>
-  <section id="employee" class="card panel" aria-live="polite">
-    <div class="panel-head"><h2>Employee dashboard</h2><button class="secondary" type="button" data-back>Back</button></div>
-    <p>Demo submission · no live location is collected</p>
-    <div class="sample"><strong>Paired receiver</strong><br>Sample HR Receiver · <span class="status">Demo paired</span></div>
-    <div class="sample"><strong>Sample attendance</strong><br>Location: Demo location only · Capture time: Sample timestamp</div>
-    <button type="button" id="submit-demo">Preview sample submission</button>
-    <p id="submit-result" role="status"></p>
+
+  <section id="records" class="view" aria-label="Records">
+    <div class="topline"><h2>Records</h2><button class="secondary" type="button" data-home>Back to main</button></div>
+    <p>Sample records are shown for both sending and receiving contexts.</p>
+    <div class="stack">
+      <article class="item"><div class="topline"><strong>Attendance · Time in</strong><span class="status">Demo received</span></div><p>Employee: Sample Employee</p><p>Receiver: Sample HR Device</p><p>Captured: Sample timestamp</p></article>
+      <article class="item"><div class="topline"><strong>Attendance · Time out</strong><span class="status">Demo sent</span></div><p>Employee: Sample Employee</p><p>Receiver: Sample HR Device</p><p>Captured: Sample timestamp</p></article>
+    </div>
+  </section>
+
+  <section id="settings" class="view" aria-label="Settings">
+    <div class="topline"><h2>Settings</h2><button class="secondary" type="button" data-home>Back to main</button></div>
+    <p>Device setup and local data management.</p>
+    <div class="settings-grid">
+      <button class="setting" type="button" data-open="pairing"><span>▦</span><span style="flex:1">Device Pairing</span>›</button>
+      <button class="setting" type="button" data-open="backup"><span>↥</span><span style="flex:1">Backup</span>›</button>
+      <button class="setting" type="button" data-open="restore"><span>↧</span><span style="flex:1">Restore</span>›</button>
+    </div>
+  </section>
+
+  <section id="pairing" class="view" aria-label="Device pairing">
+    <div class="topline"><h2>Device Pairing</h2><button class="secondary" type="button" data-open="settings">Back to Settings</button></div>
+    <div class="card">
+      <h3>Pair a device</h3>
+      <p>Pairing can be initiated by either device. The QR code represents a demo only; no encryption code or key is generated or exchanged here.</p>
+      <div class="qr-placeholder" aria-label="Illustrative QR placeholder"><b>DEMO QR</b></div>
+      <div class="notice"><strong>Face-to-face setup recommended:</strong> Perform device pairing in person. Treat the QR pairing information as sensitive and temporary. This prototype does not implement pairing security or key derivation.</div>
+      <div class="field"><label for="pairing-code">Or enter pairing code</label><input id="pairing-code" type="text" placeholder="Enter demo code" autocomplete="off"></div>
+      <div class="action-row"><button type="button" id="pair-preview">Preview pairing</button></div>
+      <p id="pair-result" class="hint" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="backup" class="view" aria-label="Backup">
+    <div class="topline"><h2>Backup</h2><button class="secondary" type="button" data-open="settings">Back to Settings</button></div>
+    <div class="card"><h3>Back up local records</h3><p>Backup and export are planned features. This prototype does not read device records or create a backup file.</p><button type="button" id="backup-preview">Preview backup action</button><p id="backup-result" class="hint" role="status"></p></div>
+  </section>
+
+  <section id="restore" class="view" aria-label="Restore">
+    <div class="topline"><h2>Restore</h2><button class="secondary" type="button" data-open="settings">Back to Settings</button></div>
+    <div class="card"><h3>Restore from backup</h3><p>Selecting or importing a file is not enabled in this prototype. Restore safeguards and validation will be designed before implementation.</p><div class="field"><label for="restore-file">Backup file</label><input id="restore-file" type="file" disabled></div><button type="button" class="secondary" disabled>Restore unavailable in prototype</button></div>
   </section>
 </main>
 <footer>GeoVerify · Prototype only · No real attendance or location data is collected.</footer>
+<nav aria-label="Main navigation">
+  <button type="button" data-nav="home" aria-current="page">Home</button>
+  <button type="button" data-nav="records">Records</button>
+  <button type="button" data-nav="settings">Settings</button>
+</nav>
 <script>
-  const panels = document.querySelectorAll('.panel');
-  document.querySelectorAll('[data-role]').forEach(button => button.addEventListener('click', () => {
-    panels.forEach(panel => panel.classList.remove('active'));
-    document.getElementById(button.dataset.role).classList.add('active');
-    document.getElementById(button.dataset.role).scrollIntoView({behavior:'smooth',block:'start'});
-  }));
-  document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => panels.forEach(panel => panel.classList.remove('active'))));
-  document.getElementById('submit-demo').addEventListener('click', () => {
-    document.getElementById('submit-result').textContent = 'Demo only: a sample submission preview was created locally. Nothing was sent or saved.';
-  });
+  const views = [...document.querySelectorAll('.view')];
+  const titles = {
+    home:['Welcome to GeoVerify','Choose what you want to do. The same interface supports sending and receiving workflows depending on the task.'],
+    send:['Send My Location','Prepare a sample attendance submission.'],
+    records:['Records','Review sample sent and received records.'],
+    settings:['Settings','Manage device pairing, backup, and restore.'],
+    pairing:['Device Pairing','Connect devices using the planned pairing workflow.'],
+    backup:['Backup','Manage a local backup of records.'],
+    restore:['Restore','Restore records from a previously created backup.']
+  };
+  function showView(id){
+    if(!titles[id]) return;
+    views.forEach(view=>view.classList.toggle('active',view.id===id));
+    document.getElementById('page-title').textContent=titles[id][0];
+    document.getElementById('page-subtitle').textContent=titles[id][1];
+    document.querySelectorAll('[data-nav]').forEach(button=>{
+      const active=(id==='home'&&button.dataset.nav==='home')||id===button.dataset.nav||(id==='pairing'||id==='backup'||id==='restore')&&button.dataset.nav==='settings';
+      if(active) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>showView(button.dataset.open)));
+  document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',()=>showView('home')));
+  document.querySelectorAll('[data-nav]').forEach(button=>button.addEventListener('click',()=>showView(button.dataset.nav)));
+  document.getElementById('preview-submit').addEventListener('click',()=>document.getElementById('send-result').textContent='Demo only: submission preview prepared. Nothing was captured, encrypted, transmitted, or saved.');
+  document.getElementById('pair-preview').addEventListener('click',()=>document.getElementById('pair-result').textContent='Demo only: pairing preview displayed. No device was paired and no key material was exchanged.');
+  document.getElementById('backup-preview').addEventListener('click',()=>document.getElementById('backup-result').textContent='Demo only: backup action previewed. No file was created.');
 </script>
 </body>
 </html>
