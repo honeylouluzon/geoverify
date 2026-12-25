@@ -44,22 +44,20 @@ See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived s
 
   <h3>Sketch Preview</h3>
 
-  <iframe
-    src="/honeylouluzon/pdfjs/web/viewer.html?file=%2Fhoneylouluzon%2Fdocs%2Fdiagrams%2F%28GeoVerify%29Initial%20UI%20Idea.pdf"
-    width="750"
-    height="500"
-    style="max-width:100%; border:1px solid #ccc; border-radius:8px;"
-    title="GeoVerify UI Sketch Preview">
-  </iframe>
+  <a href="./docs/diagrams/%28GeoVerify%29Initial%20UI%20Idea.pdf">
+    <img
+      src="./docs/diagrams/images/initial-ui-idea.png"
+      width="750"
+      alt="GeoVerify Initial UI Idea Preview">
+  </a>
 
   <p>
-    <a href="./docs/diagrams/%28GeoVerify%29Initial%20UI%20Idea.pdf" target="_blank">
+    <a href="./docs/diagrams/%28GeoVerify%29Initial%20UI%20Idea.pdf">
       Open or Download Full PDF
     </a>
   </p>
 
 </div>
-
 
 ## Repository structure
 
