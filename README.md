@@ -8,7 +8,7 @@ GeoVerify is designed to let sender that could be employees share location-based
 
 > **Project status:** Documentation and architecture foundation. This repository does not yet contain a production application or a validated cryptographic implementation.
 
-## Project goals
+## Project Goals
 
 - Allow a person to submit a location-based attendance record to a paired receiver device.
 - Support offline-first capture and local record management.
@@ -18,7 +18,7 @@ GeoVerify is designed to let sender that could be employees share location-based
 - Preserve distinct capture, submission, server-storage, and receiver-receipt timestamps.
 - Support record review, filtering, printing, export, backup, and restore.
 
-## System overview
+## System Overview
 
 GeoVerify has three primary components:
 
@@ -26,17 +26,48 @@ GeoVerify has three primary components:
 2. **Employee Application** — creates pairing codes or be the one to process the pairing with the other device generated pairing code, manage pairings, captures location and attendance details, and sends encrypted submissions.
 3. **Shared Server** — relays encrypted submissions and retains them for a period of time before automatic deletion.
 
-### System flow
+### System Flow
 
 ![GeoVerify system flow](docs/diagrams/system-flow.svg)
 
 See [System Flow](docs/architecture/system-flow.md) for the documented process.
 
-### Encryption flow
+### Encryption Flow
 
 ![GeoVerify encryption flow](docs/diagrams/encryption-flow.svg)
 
 See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived steps and notation.
+
+### UI Base Structure Idea
+<div align="center">
+
+  <h3>Sketch Preview</h3>
+
+  <div style="
+    width: 100%;
+    max-width: 750px;
+    height: 500px;
+    overflow: auto;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  ">
+    <iframe
+      src="./docs/diagrams/(GeoVerify)Initial UI Idea.pdf"
+      width="100%"
+      height="100%"
+      style="border: none;"
+      title="PDF Preview">
+    </iframe>
+  </div>
+
+  <p>
+    <a href="./docs/diagrams/(GeoVerify)Initial UI Idea.pdf" target="_blank">
+      Open or Download Full PDF
+    </a>
+  </p>
+
+</div>
+
 
 ## Repository structure
 
