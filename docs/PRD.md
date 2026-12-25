@@ -40,7 +40,7 @@ The system is intended to let anyone share where they are and could serve as an 
 - Retain encrypted submissions for five minutes or as what define in the server.
 - Automatically erase submissions when the retention period expires.
 - Avoid becoming a repository for plaintext attendance or biometric data.
-- Pairing information will also automatically expire and deleted after a period of time.
+- Pairing information will also automatically expire and deleted after both device capture the changes information.
 
 ## 3. Core requirements
 
@@ -50,10 +50,9 @@ Biometric registration and verification are performed on the reciever device. Th
 ### 3.2 Device pairing
 - Receiver creates a pairing code associated with its device.
 - The sender enters the code in the Application at sender’s device.
-- The pairing record is updated with the sender device's unique information and marked as paired.
+- The pairing record is updated with the sender device's unique information and marked as paired. Information will be automatically deleted in the shared storage/DB after both device capture the changes information.
 - Receiver can identify incorrect or expired pairing attempts and cancel/remove them.
-- Pairing establishes a device relationship; it is not, by itself, sender authentication.
-- and vice versa. The Sender could also be the one to generate the code and so on…
+- The Sender could also be the one to initiate the pairing.
 
 ### 3.3 End-to-end encryption
 - Paired devices prepare encryption material locally.
@@ -93,10 +92,8 @@ Sender-side record management:
 - Restore backups using append or overwrite behavior.
 
 Reciever-side record management:
-- View records received from paired devices.
-- Verify biometric and device information against locally registered information.
-- Filter and print records.
-- Review the separate timestamps.
+- Check Pairing information.
+- Send and receive log information.
 
 ## 4. Quality and security principles
 

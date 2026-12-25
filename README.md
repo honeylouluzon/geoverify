@@ -4,6 +4,8 @@
 
 GeoVerify is designed to let sender that could be employees share location-based attendance submissions with an authorized receiver(like HR) device without requiring a conventional sender account login. The system uses device pairing, locally stored biometric verification material, GPS capture, timestamps, and end-to-end encrypted submissions.
 
+**[Preview the App Here](https://honeylouluzon.github.io/geoverify/web)**
+
 > **Project status:** Documentation and architecture foundation. This repository does not yet contain a production application or a validated cryptographic implementation.
 
 ## Project goals
