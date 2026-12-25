@@ -39,21 +39,13 @@ See [System Flow](docs/architecture/system-flow.md) for the documented process.
 See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived steps and notation.
 
 ### UI Base Structure Idea
-
 <div align="center">
-  <a href="docs/diagrams/GeoVerify-ui-structure-idea.pdf">
-    <img
-      src="docs/diagrams/GeoVerify-ui-structure-idea.pdf"
-      width="750"
-      alt="GeoVerify Initial UI Idea Preview">
-  </a>
-
-  <p>
-    <a href="docs/diagrams/GeoVerify-ui-structure-idea.pdf">
-      Open or Download Full PDF
-    </a>
-  </p>
-
+  <iframe
+    src="docs/diagrams/GeoVerify-ui-structure-idea.pdf"
+    width="100%"
+    height="600px"
+    style="border: none;">
+  </iframe>
 </div>
 
 ## Repository structure
