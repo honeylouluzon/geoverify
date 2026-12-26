@@ -39,13 +39,13 @@ See [System Flow](docs/architecture/system-flow.md) for the documented process.
 See [Encryption Flow](docs/security/encryption-flow.md) for the source-derived steps and notation.
 
 ### UI Base Structure Idea
+
+GitHub README files do not render embedded PDF viewers (iframe elements). Open the PDF below to use GitHub's built-in document preview, including zoom and scrolling.
+
 <div align="center">
-  <iframe
-    src="docs/diagrams/GeoVerify-ui-structure-idea.pdf"
-    width="100%"
-    height="600px"
-    style="border: none;">
-  </iframe>
+  <a href="docs/diagrams/GeoVerify-ui-structure-idea.pdf">
+    <strong>View UI Base Structure Idea (PDF)</strong>
+  </a>
 </div>
 
 ## Repository structure
